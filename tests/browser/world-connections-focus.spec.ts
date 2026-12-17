@@ -1,6 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
 
-test.use({ launchOptions: { args: ['--enable-unsafe-swiftshader'] } });
 test.setTimeout(90_000);
 
 const worldState = (page: Page) => page.evaluate(() => ({

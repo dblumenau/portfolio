@@ -1,7 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 import { mkdir, writeFile } from 'node:fs/promises';
 
-test.use({ launchOptions: { args: ['--enable-unsafe-swiftshader'] } });
 const captures = '/home/dblumenau/portfolio-project-2026-10-14/verification/world-exhibit';
 
 async function ready(page: Page) {

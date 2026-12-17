@@ -9,7 +9,6 @@ const sample=JSON.parse(readFileSync('src/labs/memory/sample.json','utf8'));
 const compiled=buildSync({stdin:{contents: "export * from './src/world/memory-desk/model'; export { sourceExcerpts, relationKey } from './src/labs/memory/model';",resolveDir:process.cwd()},bundle:true,write:false,platform:'node',format:'cjs'}).outputFiles![0]!.text;
 const {findRecords,initialState,inspect,evidenceJSON,sourceExcerpts,relationKey}=Function('const module={exports:{}};'+compiled+';return module.exports;')() as typeof import('../../src/world/memory-desk/model') & typeof import('../../src/labs/memory/model');
 
-test.use({ launchOptions: { args: ['--enable-unsafe-swiftshader'] } });
 test.setTimeout(90_000);
 const root = (page: Page) => page.locator('[data-forge-world]');
 const card = (page: Page) => page.locator('[data-memory-card]');

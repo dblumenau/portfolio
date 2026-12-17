@@ -4,7 +4,6 @@ import { districts, journey } from '../../src/world/data';
 import { readdir, readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
-test.use({ launchOptions: { args: ['--enable-unsafe-swiftshader'] } });
 test.describe.configure({ mode: 'default' });
 
 test('the Three.js chunk stays out of ordinary portfolio routes', async ({ page }) => {

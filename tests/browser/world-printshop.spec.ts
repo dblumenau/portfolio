@@ -3,8 +3,8 @@ import { createHash } from 'node:crypto';
 import { readFile, readdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import AxeBuilder from '@axe-core/playwright';
+import { gpuLaunch } from './gpu';
 
-test.use({ launchOptions: { args: ['--enable-unsafe-swiftshader'] } });
 test.setTimeout(90_000);
 const pullButton = (page: Page) => page.locator('.world-shop-pull');
 async function ready(page: Page, hash = '#printshop') {
@@ -299,7 +299,7 @@ test('no-JavaScript World keeps the printshop explanation and direct Studio rout
 });
 
 test('actual BFCache returns the retained draft, two prints and their original URLs', async ({}, info) => {
-  const browser = await chromium.launch({ channel: 'chromium', ignoreDefaultArgs: ['--disable-back-forward-cache'], args: ['--enable-unsafe-swiftshader'] });
+  const browser = await chromium.launch({ ...gpuLaunch, channel: 'chromium', ignoreDefaultArgs: ['--disable-back-forward-cache'] });
   try {
     const page = await browser.newPage({ baseURL: info.project.use.baseURL });
     await page.addInitScript(() => { const token = crypto.randomUUID(); let persisted = false; window.addEventListener('pageshow', event => { persisted ||= event.persisted; }); Object.assign(window, { printshopNavigation: () => ({ token, persisted }) }); });

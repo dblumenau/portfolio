@@ -4,7 +4,6 @@ import { resolve } from 'node:path';
 import { createHash } from 'node:crypto';
 import sharp from 'sharp';
 
-test.use({ launchOptions: { args: ['--enable-unsafe-swiftshader'] } });
 test.setTimeout(120_000);
 const evidence = resolve(process.env.SPACING_EVIDENCE_DIR ?? '../spacing-fix-evidence');
 const baselineURL = process.env.SPACING_BASELINE_URL;

@@ -2,8 +2,8 @@ import { test, expect, chromium, type Page } from '@playwright/test';
 import sharp from 'sharp';
 import AxeBuilder from '@axe-core/playwright';
 import { mkdir, writeFile } from 'node:fs/promises';
+import { gpuLaunch } from './gpu';
 const evidence = process.env.CONTINUITY_EVIDENCE_DIR ?? 'test-results/continuity';
-test.use({ launchOptions: { args: ['--enable-unsafe-swiftshader'] } });
 test.setTimeout(90_000);
 const workspaceKey = 'portfolio.creative.v1';
 async function world(page: Page) {
@@ -254,7 +254,7 @@ test('a temporary PNG restore failure preserves its saved record for a later rel
 });
 
 test('older BFCache documents reopen the current tab workspace instead of overwriting newer work', async ({}, info) => {
-  const browser = await chromium.launch({ channel: 'chromium', ignoreDefaultArgs: ['--disable-back-forward-cache'], args: ['--enable-unsafe-swiftshader'] });
+  const browser = await chromium.launch({ ...gpuLaunch, channel: 'chromium', ignoreDefaultArgs: ['--disable-back-forward-cache'] });
   try {
     const page = await browser.newPage({ baseURL: info.project.use.baseURL });
     await page.addInitScript(() => window.addEventListener('pageshow', event => { if (event.persisted) { const returns = JSON.parse(sessionStorage.getItem('continuity-bfcache-returns') ?? '[]'); returns.push(location.pathname); sessionStorage.setItem('continuity-bfcache-returns', JSON.stringify(returns)); } }));

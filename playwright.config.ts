@@ -1,4 +1,5 @@
 import { defineConfig } from '@playwright/test';
+import { gpuLaunch } from './tests/browser/gpu';
 
 const previewURL = `http://127.0.0.1:${process.env.PORTFOLIO_PREVIEW_PORT ?? 4322}`;
 
@@ -14,6 +15,7 @@ export default defineConfig({
   use: {
     baseURL: process.env.PORTFOLIO_TEST_URL ?? previewURL,
     browserName: 'chromium',
+    launchOptions: gpuLaunch,
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
   },

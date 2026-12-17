@@ -1,8 +1,8 @@
 import { test, expect, chromium, type Page } from '@playwright/test';
+import { gpuLaunch } from './gpu';
 
 // These assertions inspect real WebGL calls, including software WebGL in headless Chromium.
 // Dispatching lifecycle events exercises the handlers; it does not prove browser BFCache eligibility.
-test.use({ launchOptions: { args: ['--enable-unsafe-swiftshader'] } });
 test.setTimeout(90_000);
 
 type Probe = {
@@ -249,7 +249,7 @@ test('unchanged district layout avoids drawing-buffer resets while a real resize
 test.describe('browser BFCache restoration', () => {
   // Full Chromium supports BFCache in headless mode; Chromium's headless shell does not.
   test('actual back navigation restores the retained document, exhibit and live world', async ({}, info) => {
-    const browser = await chromium.launch({ channel: 'chromium', ignoreDefaultArgs: ['--disable-back-forward-cache'], args: ['--enable-unsafe-swiftshader'] });
+    const browser = await chromium.launch({ ...gpuLaunch, channel: 'chromium', ignoreDefaultArgs: ['--disable-back-forward-cache'] });
     const context = await browser.newContext({ baseURL: info.project.use.baseURL, viewport: { width: 1440, height: 1000 } });
     const page = await context.newPage();
     try {

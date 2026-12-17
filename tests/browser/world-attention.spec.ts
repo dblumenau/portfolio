@@ -5,10 +5,10 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import type { AttentionScene } from '../../src/world/attention-task/scene';
 import { initialView, reduceTask, taskHash } from '../../src/world/attention-task/model';
+import { gpuLaunch } from './gpu';
 const execution = JSON.parse(readFileSync(new URL('../../src/labs/attention/execution.json', import.meta.url), 'utf8'));
 const chapterTimes = [...readFileSync(new URL('../../src/labs/attention/model.ts', import.meta.url), 'utf8').matchAll(/\{ time: ([\d.]+), label:/g)].slice(0, 5).map(match => Number(match[1]));
 
-test.use({ launchOptions: { args: ['--enable-unsafe-swiftshader'] } });
 test.setTimeout(90_000);
 const primary = (page: Page) => page.locator('[data-task-primary]');
 async function ready(page: Page, hash = '') {
@@ -293,7 +293,7 @@ test('actual WebGL loss retains the stage, usable HTML result and restored task 
 });
 
 test('actual browser BFCache restores the same retained built task document', async ({}, info) => {
-  const browser = await chromium.launch({ channel: 'chromium', ignoreDefaultArgs: ['--disable-back-forward-cache'], args: ['--enable-unsafe-swiftshader'] });
+  const browser = await chromium.launch({ ...gpuLaunch, channel: 'chromium', ignoreDefaultArgs: ['--disable-back-forward-cache'] });
   try {
     const page = await browser.newPage({ baseURL: info.project.use.baseURL, reducedMotion: 'reduce' });
     await page.addInitScript(() => { const token = crypto.randomUUID(); let persisted = false; addEventListener('pageshow', event => { persisted ||= event.persisted; }); Object.assign(window, { taskNavigation: () => ({ token, persisted }) }); });

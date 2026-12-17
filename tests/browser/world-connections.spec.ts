@@ -7,7 +7,7 @@ import AxeBuilder from '@axe-core/playwright';
 const compiled = buildSync({stdin:{contents:"export * from './src/world/request-map/model'; export { execution, recordFor } from './src/labs/gateway/model';",resolveDir:process.cwd()},bundle:true,write:false,format:'cjs',platform:'node'}).outputFiles![0]!.text;
 const pure = Function('const module={exports:{}};'+compiled+';return module.exports;')() as typeof import('../../src/world/request-map/model') & typeof import('../../src/labs/gateway/model');
 const {projectCase,buildSVG,caseDefinitions,recordFor,execution}=pure;
-test.use({launchOptions:{args:['--enable-unsafe-swiftshader']}});test.setTimeout(90_000);
+test.setTimeout(90_000);
 const root=(page:Page)=>page.locator('[data-forge-world]');const card=(page:Page)=>page.locator('[data-request-card]');
 async function ready(page:Page,hash='#request-map'){await page.goto('/world/'+hash);await page.locator('[data-world-stage]').scrollIntoViewIfNeeded();await expect(page.locator('[data-request-open]')).toBeEnabled();}
 async function choose(page:Page,key:string){await page.locator('.request-choose summary').click();await page.locator(`[data-request-case="${key}"]`).click();await expect(root(page)).toHaveAttribute('data-request-case-key',key);}

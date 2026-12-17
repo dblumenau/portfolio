@@ -1,6 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-test.use({ launchOptions: { args: ['--enable-unsafe-swiftshader'] } });
 test.setTimeout(90_000);
 const root=(page:Page)=>page.locator('[data-forge-world]');
 async function ready(page:Page,path='/world/') {await page.goto(path);await expect(root(page)).toHaveAttribute('data-world-state','ready');}

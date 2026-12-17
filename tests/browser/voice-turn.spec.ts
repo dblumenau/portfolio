@@ -1,8 +1,9 @@
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { createHash } from 'node:crypto';
+import { gpuLaunch } from './gpu';
 
-test.use({ launchOptions: { args: ['--mute-audio'] } });
+test.use({ launchOptions: { ...gpuLaunch, args: [...gpuLaunch.args, '--mute-audio'] } });
 const route='/features/voice-conversation-loop/#recorded-voice-turn';
 const section=(page:Page)=>page.locator('[data-recorded-voice-turn]');
 async function nativePlay(page:Page,selector:string){const media=page.locator(selector);await media.focus();await page.keyboard.press('Space');await expect.poll(()=>media.evaluate((el:HTMLMediaElement)=>!el.paused)).toBe(true);return media;}
